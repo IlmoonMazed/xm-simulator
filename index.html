@@ -40,17 +40,17 @@
           <label class="field-label" for="examName">Exam Name <span class="optional">(optional)</span></label>
           <input id="examName" type="text" placeholder="e.g. Physics Chapter Test">
           <div class="two-col">
-            <div><label class="field-label">Exam duration</label><button id="durationPicker" type="button"
+            <div><label class="field-label">Exam Duration</label><button id="durationPicker" type="button"
                 class="btn btn-outline btn-block" style="text-align:left"><span id="durationDisplay">01:00:00</span>
                 <span class="muted small">· Change duration</span></button><input id="duration" type="hidden"
                 value="3600"></div>
-            <div><label class="field-label" for="optionCount">Options per question</label><input id="optionCount"
+            <div><label class="field-label" for="optionCount">Options Per Question</label><input id="optionCount"
                 type="number" min="2" max="12" value="4"></div>
           </div>
           <div class="two-col">
-            <div><label class="field-label" for="correctMarks">Correct answer (+X)</label><input id="correctMarks"
+            <div><label class="field-label" for="correctMarks">Correct Answer (+X)</label><input id="correctMarks"
                 type="number" min="0" step="0.25" value="1"></div>
-            <div><label class="field-label" for="wrongMarks">Wrong answer (-Y)</label><input id="wrongMarks"
+            <div><label class="field-label" for="wrongMarks">Wrong Answer (-Y)</label><input id="wrongMarks"
                 type="number" min="0" step="0.05" placeholder="Auto: 0.25 × X"></div>
           </div>
           <div class="subject-heading">
@@ -113,7 +113,7 @@
               <p class="eyebrow">03 / TIME TRACKING</p>
               <h2>Checkpoints</h2>
               <p class="muted small">Automatic snapshots of your answers and any changes.</p>
-            </div><button id="addCheckpoint" class="btn btn-outline">＋ Add checkpoint</button>
+            </div><button id="addCheckpoint" class="btn btn-outline">＋ Add Checkpoint</button>
           </div>
           <div class="preset-row">
             <button class="preset" data-fraction="0.25">¼ time</button>
@@ -127,14 +127,14 @@
       </div>
       <div class="setup-footer">
         <div><span class="secure-dot"></span><span class="muted small">Your exam history stays in this browser.</span>
-        </div><button id="startExam" class="btn btn-primary btn-large">Start examination <span>→</span></button>
+        </div><button id="startExam" class="btn btn-primary btn-large">Start Examination <span>→</span></button>
       </div>
       <section class="panel history-panel">
         <div class="panel-heading">
           <div>
             <p class="eyebrow">YOUR RECORDS</p>
             <h2>Previous examinations</h2>
-          </div><button id="clearHistory" class="text-btn">Clear history</button>
+          </div><button id="clearHistory" class="text-btn">Clear History</button>
         </div>
         <div id="historyList" class="history-list">
           <p class="empty-state">No saved examinations yet.</p>
@@ -160,7 +160,7 @@
           <div id="subjectNav"></div>
           <div class="legend"><span><i class="legend-dot done"></i> Answered</span><span><i
                 class="legend-dot current"></i> Current</span><span><i class="legend-dot"></i> Unanswered</span></div>
-          <button id="finishExam" class="btn btn-danger btn-block">Finish examination</button>
+          <button id="finishExam" class="btn btn-danger btn-block">Finish Examination</button>
         </aside>
         <section class="question-area">
           <div class="question-toolbar"><span id="subjectLabel" class="subject-tag">Subject</span><span
@@ -201,7 +201,6 @@
       <div class="eval-toolbar">
         <div>
           <h2>Answer evaluation</h2>
-          <p class="muted small">You can filter by subject and move through the questions.</p>
         </div>
         <div class="eval-actions"><select id="evalSubjectFilter">
             <option value="all">All subjects</option>
@@ -209,7 +208,7 @@
       </div>
       <div id="evaluationList" class="evaluation-list"></div>
       <div class="setup-footer"><span class="muted small" id="evalProgress">0 evaluated</span><button
-          id="completeEvaluation" class="btn btn-primary btn-large">Generate report →</button></div>
+          id="completeEvaluation" class="btn btn-primary btn-large">Generate Report →</button></div>
     </section>
 
     <section id="reportView" class="view hidden">
@@ -230,7 +229,7 @@
           <div><span>Correct</span><strong id="reportCorrect">0</strong></div>
           <div><span>Wrong</span><strong id="reportWrong">0</strong></div>
           <div><span>Unanswered</span><strong id="reportUnanswered">0</strong></div>
-          <div><span>Marks deducted</span><strong id="reportDeducted">0</strong></div>
+          <div><span>Marks Deducted</span><strong id="reportDeducted">0</strong></div>
         </div>
       </div>
       <div class="report-filters panel">
@@ -250,7 +249,7 @@
               <option value="wrong">Wrong</option>
               <option value="unanswered">Unanswered</option>
             </select></label>
-          <label>Answer status<select id="filterChanged">
+          <label>Answer Status<select id="filterChanged">
               <option value="all">Changed or not</option>
               <option value="changed">Changed answers</option>
               <option value="unchanged">Never changed</option>
@@ -258,12 +257,12 @@
           <label>Checkpoint<select id="filterCheckpoint">
               <option value="all">All checkpoints</option>
             </select></label>
-          <label>Option selected<select id="filterOption">
+          <label>Option Selected<select id="filterOption">
               <option value="all">Any option</option>
               <option value="answered">Answered</option>
               <option value="blank">Unanswered</option>
             </select></label>
-          <label>Sort by<select id="filterSort">
+          <label>Sort By<select id="filterSort">
               <option value="original">Question order</option>
               <option value="time-desc">Most time spent</option>
               <option value="time-asc">Least time spent</option>
@@ -275,7 +274,7 @@
         <section class="panel">
           <div class="panel-heading">
             <div>
-              <h3>Subject performance</h3>
+              <h3>Subject Performance</h3>
               <p class="muted tiny">Correctness and marks by subject</p>
             </div>
           </div>
@@ -284,7 +283,7 @@
         <section class="panel">
           <div class="panel-heading">
             <div>
-              <h3>Time & checkpoints</h3>
+              <h3>Time & Checkpoints</h3>
               <p class="muted tiny">Cumulative progress at each checkpoint</p>
             </div>
           </div>
@@ -303,7 +302,7 @@
       <section class="panel">
         <div class="panel-heading">
           <div>
-            <h3>Answer change history</h3>
+            <h3>Answer Change History</h3>
             <p class="muted tiny">Every selection and change, in chronological order</p>
           </div>
         </div>
