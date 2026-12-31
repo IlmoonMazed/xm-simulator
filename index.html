@@ -4,17 +4,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>XM — Examination Simulator</title>
+  <title>XM — Exam Simulator</title>
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 
 <body>
   <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">X</span><span>XM <small>EXAMINATION SIMULATOR</small></span></a>
-    <div class="top-actions">
+    <a class="brand" href="#">
+      <span class="brand-mark">XM</span>
+      <span class="brand-name">
+          <span>EXAM</span>
+          <span>SIMULATOR</span>
+      </span>
+  </a>
+      <div class="top-actions">
       <span id="appStatus" class="status-pill">Ready</span>
-      <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">☾ Dark mode</button>
+      <button id="themeToggle" class="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme"
+        aria-pressed="false">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <clipPath id="theme-toggle-clip">
+              <path d="M0 0h32v32H0ZM6 16A1 1 0 0 0 26 16 1 1 0 0 0 6 16" />
+            </clipPath>
+          </defs>
+
+          <g clip-path="url(#theme-toggle-clip)">
+            <path class="toggle-rays"
+              d="M30.7 21.3 27.1 16l3.7-5.3c.4-.5.1-1.3-.6-1.4l-6.3-1.1-1.1-6.3c-.1-.6-.8-.9-1.4-.6L16 5l-5.4-3.7c-.5-.4-1.3-.1-1.4.6l-1 6.3-6.4 1.1c-.6.1-.9.9-.6 1.3L4.9 16l-3.7 5.3c-.4.5-.1 1.3.6 1.4l6.3 1.1 1.1 6.3c.1.6.8.9 1.4.6l5.3-3.7 5.3 3.7c.5.4 1.3.1 1.4-.6l1.1-6.3 6.3-1.1c.8-.1 1.1-.8.7-1.4zM16 25.1c-5.1 0-9.1-4.1-9.1-9.1 0-5.1 4.1-9.1 9.1-9.1s9.1 4.1 9.1 9.1-4 9.1-9.1 9.1z" />
+
+          </g>
+
+
+          <path class="toggle-core"
+            d="M16 9.5c-3.6 0-6.4 2.9-6.4 6.4s2.8 6.5 6.4 6.5 6.4-2.9 6.4-6.4-2.8-6.5-6.4-6.5z" />
+
+          <path class="toggle-moon" d="M25.5 20.5A11 11 0 0 1 11.5 6.5 11 11 0 1 0 25.5 20.5Z" />
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -127,17 +154,17 @@
       </div>
       <div class="setup-footer">
         <div><span class="secure-dot"></span><span class="muted small">Your exam history stays in this browser.</span>
-        </div><button id="startExam" class="btn btn-primary btn-large">Start Examination <span>→</span></button>
+        </div><button id="startExam" class="btn btn-primary btn-large">Start Exam <span>→</span></button>
       </div>
       <section class="panel history-panel">
         <div class="panel-heading">
           <div>
             <p class="eyebrow">YOUR RECORDS</p>
-            <h2>Previous examinations</h2>
+            <h2>Previous exams</h2>
           </div><button id="clearHistory" class="text-btn">Clear History</button>
         </div>
         <div id="historyList" class="history-list">
-          <p class="empty-state">No saved examinations yet.</p>
+          <p class="empty-state">No saved exams yet.</p>
         </div>
       </section>
     </section>
@@ -160,7 +187,7 @@
           <div id="subjectNav"></div>
           <div class="legend"><span><i class="legend-dot done"></i> Answered</span><span><i
                 class="legend-dot current"></i> Current</span><span><i class="legend-dot"></i> Unanswered</span></div>
-          <button id="finishExam" class="btn btn-danger btn-block">Finish Examination</button>
+          <button id="finishExam" class="btn btn-danger btn-block">Finish Exam</button>
         </aside>
         <section class="question-area">
           <div class="question-toolbar"><span id="subjectLabel" class="subject-tag">Subject</span><span
@@ -214,7 +241,7 @@
     <section id="reportView" class="view hidden">
       <div class="report-header">
         <div>
-          <p class="eyebrow">EXAMINATION REPORT</p>
+          <p class="eyebrow">EXAM REPORT</p>
           <h1 id="reportTitle">XM Report</h1>
           <p class="muted" id="reportDate"></p>
         </div>

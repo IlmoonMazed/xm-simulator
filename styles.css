@@ -2,8 +2,8 @@
 
 :root {
     --bg: #f3f6fa;
-    --surface: #fff;
-    --surface2: #f8fafc;
+    --surface: #ffffffd6;
+    --surface2: #f8fafcd6;
     --text: #17253a;
     --muted: #718096;
     --line: #e2e8f0;
@@ -17,7 +17,7 @@
 
 [data-theme="dark"] {
     --bg: #151B24;
-    --surface: #1A212D;
+    --surface: #1A212Dd6;
     --surface2: #1F2837d6;
     --text: #e9eff7;
     --muted: #a1afbf;
@@ -52,7 +52,7 @@ button {
 }
 
 .topbar {
-    height: 70px;
+    height: 7pc;
     background: var(--surface);
     border-bottom: 1px solid var(--line);
     display: flex;
@@ -70,26 +70,28 @@ button {
     gap: 11px;
     text-decoration: none;
     color: var(--text);
-    font: 800 16px Manrope
-}
-
-.brand small {
-    display: block;
-    font: 600 9px 'DM Sans';
-    letter-spacing: 1.4px;
-    color: var(--muted);
-    margin-top: 2px
 }
 
 .brand-mark {
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 16px;
     background: var(--gold);
     color: #fff;
-    font: 800 20px Manrope
+    font: 800 19px Manrope;
+}
+
+.brand-name {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    font: 800 12px/1.15 Manrope;
+    letter-spacing: 1.1px;
+    color: var(--text);
 }
 
 .top-actions {
@@ -121,6 +123,77 @@ button {
 
 .view {
     animation: appear .25s ease
+}
+
+/* Animated theme toggle */
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface2);
+    color: var(--gold);
+    cursor: pointer;
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        color .2s ease,
+        transform .2s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--goldbg);
+    border-color: var(--gold);
+    transform: rotate(-8deg);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.theme-toggle svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+    overflow: visible;
+}
+
+.theme-toggle .toggle-rays,
+.theme-toggle .toggle-ring,
+.theme-toggle .toggle-core {
+    transform-origin: center;
+    transition: transform 500ms cubic-bezier(0, 0, 0, 1.25);
+}
+
+/* Dark mode: transform the sun into a crescent moon */
+/* Dark mode: golden crescent inside a subtle outlined circle */
+.theme-toggle .toggle-moon {
+    display: none;
+}
+
+.theme-toggle.dark .toggle-rays,
+.theme-toggle.dark .toggle-middle,
+.theme-toggle.dark .toggle-core {
+    display: none;
+}
+
+.theme-toggle.dark .toggle-moon {
+    display: block;
+    fill: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .theme-toggle,
+    .theme-toggle .toggle-rays,
+    .theme-toggle .toggle-ring,
+    .theme-toggle .toggle-core {
+        transition: none;
+    }
 }
 
 @keyframes appear {
@@ -1613,7 +1686,7 @@ select,
 textarea {
     border-radius: 2px;
     transition: border-color .18s ease, box-shadow .18s ease,
-                background-color .18s ease;
+        background-color .18s ease;
 }
 
 /* Keep the focus interaction */
@@ -1678,7 +1751,7 @@ input[type="radio"] {
     align-items: start;
 }
 
-.two-col > div {
+.two-col>div {
     min-width: 0;
 }
 

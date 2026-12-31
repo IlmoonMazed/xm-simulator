@@ -166,7 +166,7 @@
     });
     exam = {
       id: Date.now(),
-      name: $("examName").value.trim() || "XM Examination",
+      name: $("examName").value.trim() || "XM Exam",
       duration,
       options,
       mutable: $("mutable").checked,
@@ -328,7 +328,7 @@
     if (!auto) {
       const unanswered = exam.questions.filter(q => !q.answers.length).length;
       modal({
-        title: "Finish examination?",
+        title: "Finish Exam?",
         text:
           `You have ${unanswered} unanswered question(s). They will receive 0 marks unless you choose to mark a blank answer correct during evaluation. Your answers will be locked.`,
         confirm: "Finish XM",
@@ -530,7 +530,7 @@
           num(x.summary?.score || 0)
         } marks</strong> <button class="btn btn-outline" data-openhistory="${x.id}">View Report</button></div></div>`
       ).join("")
-      : "<p class=\"empty-state\">No saved examinations yet.</p>";
+      : "<p class=\"empty-state\">No saved exams yet.</p>";
   }
   function loadOldReport(id) {
     const old = getHistory().find(x => x.id === Number(id));
@@ -575,7 +575,7 @@
         y = 18;
         fill(C.navy);
         doc.rect(0, 0, W, 10, "F");
-        txt("XM  /  EXAMINATION REPORT", M, 7, 7, C.white, true);
+        txt("XM  /  EXAM REPORT", M, 7, 7, C.white, true);
       }
     };
     const section = (name, detail = "") => {
@@ -589,7 +589,7 @@
     };
     fill(C.navy);
     doc.rect(0, 0, W, 48, "F");
-    txt("XM  /  EXAMINATION REPORT", M, 14, 8, [232, 190, 105], true);
+    txt("XM  /  EXAM REPORT", M, 14, 8, [232, 190, 105], true);
     txt(exam.name, M, 27, 17, C.white, true);
     txt(new Date(exam.startedAt).toLocaleString(), M, 37, 8, [210, 220, 230]);
 
@@ -622,10 +622,10 @@
     const cw = (W - 2 * M - 8) / 3;
 
     const card = (x, label, val, sub, color) => {
-        box(x, y, cw, 28, C.pale);
-        txt(label.toUpperCase(), x + 4, y + 7, 6, C.gray, true);
-        txt(val, x + 4, y + 17, 14, color, true);
-        txt(sub, x + 4, y + 24, 6, C.gray);
+      box(x, y, cw, 28, C.pale);
+      txt(label.toUpperCase(), x + 4, y + 7, 6, C.gray, true);
+      txt(val, x + 4, y + 17, 14, color, true);
+      txt(sub, x + 4, y + 24, 6, C.gray);
     };
     card(
       M,
@@ -985,16 +985,41 @@
     const b = e.target.closest("[data-openhistory]");
     if (b) loadOldReport(b.dataset.openhistory);
   });
-  $("themeToggle").onclick = () => {
+
+  const themeToggle = $("themeToggle");
+
+  function setTheme(theme) {
+    const dark = theme === "dark";
+
+    document.documentElement.dataset.theme = theme;
+    themeToggle.classList.toggle("dark", dark);
+    themeToggle.classList.toggle("light", !dark);
+
+    themeToggle.setAttribute("aria-pressed", String(dark));
+    themeToggle.setAttribute(
+      "aria-label",
+      dark ? "Switch to light theme" : "Switch to dark theme",
+    );
+    themeToggle.title = dark ? "Switch to light theme" : "Switch to dark theme";
+  }
+
+  themeToggle.onclick = () => {
     const dark = document.documentElement.dataset.theme !== "dark";
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-    localStorage.setItem("xmTheme", dark ? "dark" : "light");
-    $("themeToggle").textContent = dark ? "☀ Light mode" : "☾ Dark mode";
+    const theme = dark ? "dark" : "light";
+
+    localStorage.setItem("xmTheme", theme);
+    setTheme(theme);
   };
+
   const savedTheme = localStorage.getItem("xmTheme");
-  const theme = savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  document.documentElement.dataset.theme = theme;
-  $("themeToggle").textContent = theme === "dark" ? "☀ Light mode" : "☾ Dark mode";
+
+  const initialTheme = savedTheme
+    || (window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light");
+
+  setTheme(initialTheme);
+
   $("durationPicker").onclick = () => {
     const current = getDurationSeconds(), maxSec = 36000, maxH = 10;
     modal({
